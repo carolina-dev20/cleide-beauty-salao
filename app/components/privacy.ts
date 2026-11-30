@@ -1,4 +1,5 @@
-﻿export const CONSENT_KEY = "cleide-analytics-consent-v1";
+
+export const CONSENT_KEY = "cleide-analytics-consent-v1";
 
 export const CONSENT_EVENT = "cleide-consent-changed";
 
@@ -10,7 +11,8 @@ export function saveConsent(choice: ConsentChoice) {
   try {
     localStorage.setItem(CONSENT_KEY, choice);
   } catch {
-    // Continua funcionando sem armazenamento.
+    // O site continua funcionando caso o navegador
+    // não permita armazenamento local.
   }
 
   window.dispatchEvent(new Event(CONSENT_EVENT));

@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
     "Conheça a Política de Privacidade do Cleide Beauty Salão.",
+  // Sem isto, a página herdaria o canonical "/" do layout e o Google
+  // a trataria como cópia da página inicial.
+  alternates: {
+    canonical: "/politica-de-privacidade",
+  },
 };
 
 export default function PoliticaDePrivacidade() {

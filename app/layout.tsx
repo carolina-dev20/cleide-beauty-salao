@@ -96,6 +96,25 @@ const localBusiness = {
 
   telephone: "+5511937367090",
 
+  image: `${siteUrl}/opengraph-image.jpg`,
+  logo: `${siteUrl}/icon.png`,
+
+  // Horário de funcionamento (mantenha igual ao rodapé do site)
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "19:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "08:00",
+      closes: "17:00",
+    },
+  ],
+
   address: {
     "@type": "PostalAddress",
     streetAddress: "Rua Caiçara, 257",

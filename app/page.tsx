@@ -21,6 +21,54 @@ const mapsUrl =
   "https://maps.app.goo.gl/7xAtNkbc5DRCaQs3A";
 
 // ==========================================
+// DEPOIMENTOS DO GOOGLE
+// ==========================================
+// Copie avaliações REAIS do perfil do salão no Google, sem editar o texto.
+// Use só o primeiro nome da cliente. Enquanto a lista estiver vazia,
+// a seção de depoimentos não aparece no site.
+//
+// Exemplo de formato:
+// { nome: "Maria", estrelas: 5, texto: "Texto da avaliação...", quando: "há 2 meses" },
+
+const depoimentos: {
+  nome: string;
+  estrelas: number;
+  texto: string;
+  quando?: string;
+}[] = [
+  {
+    nome: "Camila",
+    estrelas: 5,
+    texto: "Ótimo atendimento\nSuper recomendo",
+    quando: "há 1 mês",
+  },
+  {
+    nome: "Carina",
+    estrelas: 5,
+    texto: "Amei o resultado!",
+    quando: "há 1 mês",
+  },
+  {
+    nome: "Lívia",
+    estrelas: 5,
+    texto:
+      "ótima cabeleireira, super atenciosa com tudo. Produtos de qualidade e muito cheirosos, indico muitooo💖",
+    quando: "há 1 mês",
+  },
+  {
+    nome: "Ramine",
+    estrelas: 5,
+    texto:
+      "Ótima profissional, trabalha muito bem, ambiente confortável! Super recomendo... 💖👏🏽",
+    quando: "há 1 mês",
+  },
+];
+
+// Opcional: nota média e total de avaliações exibidos no Google.
+// Deixe null para não mostrar.
+const notaGoogle: { media: string; total: number } | null = null;
+
+// ==========================================
 // SERVIÇOS
 // ==========================================
 
@@ -150,6 +198,31 @@ function MapPinIcon({ size = 20 }: { size?: number }) {
   );
 }
 
+function Estrelas({ quantidade }: { quantidade: number }) {
+  return (
+    <div
+      className="flex gap-1 text-[#B49A7A]"
+      role="img"
+      aria-label={`${quantidade} de 5 estrelas`}
+    >
+      {Array.from({ length: 5 }, (_, i) => (
+        <svg
+          key={i}
+          width={14}
+          height={14}
+          viewBox="0 0 24 24"
+          fill={i < quantidade ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="1.5"
+          aria-hidden="true"
+        >
+          <path d="m12 3 2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 17.03l-5.5 2.89 1.05-6.12L3.1 9.47l6.15-.9L12 3Z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 function MenuIcon({ size = 28 }: { size?: number }) {
   return (
     <svg
@@ -248,7 +321,7 @@ export default function Home() {
       `}</style>
 
       {/* HEADER */}
-      <header className="relative z-50 flex items-center justify-between bg-[#F3ECE4] px-6 py-6 md:px-16 md:py-7 lg:px-24">
+      <header className="relative z-50 flex h-[88px] items-center justify-between border-b border-[#DCCFC2]/70 bg-[#F3ECE4]/95 px-6 backdrop-blur md:h-24 md:px-16 lg:px-24">
         <a href="#inicio" aria-label="Cleide Beauty Salão - Início">
           <p className="text-xl font-semibold tracking-[0.25em] md:text-2xl">
             CLEIDE
@@ -332,59 +405,79 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative min-h-[82vh] overflow-hidden bg-[#F3ECE4] px-6 pb-20 pt-12 md:px-16 lg:px-24 lg:pb-24 lg:pt-16">
-        <LogoComFade
-          className="pointer-events-none absolute right-[1%] top-1/2 hidden h-[610px] w-[610px] -translate-y-1/2 opacity-20 lg:block"
-          sizes="610px"
-          priority
-        />
+      <section className="relative overflow-hidden bg-[#F3ECE4]">
+        <div className="mx-auto grid min-h-[680px] max-w-[1600px] lg:min-h-[720px] lg:grid-cols-[46%_54%]">
+          <div className="relative z-10 flex items-center px-6 py-20 md:px-16 lg:px-20 lg:py-24 xl:px-24">
+            <FadeIn className="w-full">
+              <div className="mx-auto max-w-xl lg:mx-0">
+                {/* H1 para SEO: diz ao Google o que é o site e onde fica */}
+                <h1 className="mb-7 flex items-center gap-3 text-[10px] leading-5 tracking-[0.28em] text-[#8A6748] md:text-xs">
+                  <span className="h-px w-10 shrink-0 bg-[#8A6748]" />
+                  <span>SALÃO DE BELEZA EM GUARULHOS • JARDIM SÃO JOÃO</span>
+                </h1>
 
+                <p className="text-[44px] font-light leading-[1.02] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px]">
+                  Sua beleza,
+                  <br />
+                  <span className="italic text-[#8A6748]">
+                    nossa dedicação.
+                  </span>
+                </p>
+
+                <p className="mt-8 max-w-lg text-base leading-8 text-[#62584F] md:text-lg">
+                  Cabelos, penteados e sobrancelhas cuidados
+                  para realçar o que você tem de mais especial.
+                </p>
+
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href="#contato"
+                    className="inline-flex min-h-14 items-center justify-center bg-[#8A6748] px-8 text-[11px] tracking-[0.16em] text-white transition duration-300 hover:bg-[#6F5037]"
+                  >
+                    AGENDAR HORÁRIO
+                  </a>
+
+                  <a
+                    href="#servicos"
+                    className="inline-flex min-h-14 items-center justify-center border border-[#A58B71] px-8 text-[11px] tracking-[0.16em] transition duration-300 hover:bg-[#8A6748] hover:text-white"
+                  >
+                    CONHECER SERVIÇOS
+                  </a>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* LOGO (desktop) */}
+          <div className="relative hidden items-center justify-center lg:flex">
+            <LogoComFade
+              className="pointer-events-none relative h-[610px] w-[610px] opacity-20"
+              sizes="610px"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* LOGO (mobile, ao fundo do texto) */}
         <LogoComFade
           className="pointer-events-none absolute left-1/2 top-[170px] h-[240px] w-[240px] -translate-x-1/2 opacity-[0.08] sm:h-[270px] sm:w-[270px] lg:hidden"
           sizes="270px"
           priority
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[65vh] max-w-7xl items-center">
-          <FadeIn className="w-full">
-            <div className="mx-auto w-full max-w-3xl text-center lg:mx-0 lg:text-left">
-              <p className="mb-8 text-[11px] tracking-[0.3em] text-[#8A6748]">
-                CLEIDE BEAUTY SALÃO • JARDIM SÃO JOÃO
-              </p>
-
-              <h1 className="text-[42px] font-light leading-[1.03] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[86px] lg:leading-[0.98]">
-                Sua Beleza Merece
-                <br />
-                <span className="italic text-[#8A6748]">
-                  Um Cuidado Especial.
-                </span>
-              </h1>
-
-              <div className="mx-auto my-9 h-px w-24 bg-[#9B7653] lg:mx-0" />
-
-              <p className="mx-auto max-w-xl text-sm leading-7 text-[#57504A] md:text-base lg:mx-0">
-                Realce sua beleza em um espaço dedicado a você.
-                Cuidados capilares, penteados e design de
-                sobrancelhas no Jardim São João, em Guarulhos.
-              </p>
-
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
-                <a
-                  href="#contato"
-                  className="inline-flex w-full max-w-[340px] items-center justify-center gap-3 bg-[#8A6748] px-8 py-5 text-[11px] tracking-[0.18em] text-white transition duration-300 hover:bg-[#6F5037] sm:w-auto"
-                >
-                  AGENDAR HORÁRIO
-                </a>
-
-                <a
-                  href="#servicos"
-                  className="inline-flex w-full max-w-[340px] items-center justify-center border border-[#8A6748] px-8 py-5 text-[11px] tracking-[0.18em] transition duration-300 hover:bg-[#8A6748] hover:text-white sm:w-auto"
-                >
-                  CONHECER SERVIÇOS
-                </a>
+        <div className="border-y border-[#DCCFC2] bg-[#EFE5DA] px-6 md:px-16 lg:px-24">
+          <div className="mx-auto grid max-w-7xl divide-y divide-[#DCCFC2] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {[
+              ["01", "Produtos profissionais"],
+              ["02", "Técnica e cuidado"],
+              ["03", "Atendimento individual"],
+            ].map(([numero, texto]) => (
+              <div key={numero} className="flex items-center gap-4 py-5 md:justify-center md:px-6">
+                <span className="text-[10px] text-[#A48160]">{numero}</span>
+                <span className="text-xs tracking-[0.08em] text-[#544A41]">{texto}</span>
               </div>
-            </div>
-          </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -586,114 +679,113 @@ export default function Home() {
         </div>
       </section>
 
-
-      {/* LOCALIZAÇÃO E HORÁRIOS */}
-      <section
-        id="localizacao"
-        className="bg-[#F5F1EB] px-6 py-20 text-[#1C1C1C] md:px-16 lg:px-24 lg:py-28"
-      >
-        <div className="mx-auto max-w-7xl">
-          <FadeIn>
-            <div className="border-t border-[#CFC7BE] pt-10">
-              <p className="mb-6 text-[10px] tracking-[0.3em] text-[#A48160]">
-                04 / LOCALIZAÇÃO
-              </p>
-
-              <h2 className="text-4xl font-light leading-[1.1] md:text-6xl">
-                Onde{" "}
-                <span className="italic text-[#8A6748]">
-                  estamos.
-                </span>
-              </h2>
-            </div>
-          </FadeIn>
-
-          <div className="mt-12 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      {/* DEPOIMENTOS (só aparece quando houver avaliações na lista) */}
+      {depoimentos.length > 0 && (
+        <section
+          id="depoimentos"
+          aria-labelledby="titulo-depoimentos"
+          className="bg-[#1C1C1C] px-6 py-24 text-[#F5F1EB] md:px-16 lg:px-24 lg:py-32"
+        >
+          <div className="mx-auto max-w-7xl">
             <FadeIn>
-              <div>
-                <h3 className="text-xl font-medium">
-                  Cleide Beauty Salão
-                </h3>
+              <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+                <div>
+                  <p className="mb-6 text-xs tracking-[0.3em] text-[#B49A7A]">
+                    DEPOIMENTOS
+                  </p>
 
-                <address className="mt-4 not-italic text-base leading-8 text-[#69635D]">
-                  R. Caiçara, 257
-                  <br />
-                  Jardim São João, Guarulhos — SP
-                  <br />
-                  07151-040
-                </address>
-
-                <h4 className="mb-5 mt-10 text-[11px] font-medium tracking-[0.2em] text-[#8A6748]">
-                  HORÁRIO DE FUNCIONAMENTO
-                </h4>
-
-                <div className="max-w-md">
-                  {[
-                    ["Terça a sexta", "09h às 19h"],
-                    ["Sábado", "08h às 17h"],
-                    ["Domingo e segunda", "Fechado"],
-                  ].map(([dia, horario]) => (
-                    <div
-                      key={dia}
-                      className="flex items-center justify-between gap-4 border-b border-[#CFC7BE] py-4 text-sm md:text-base"
-                    >
-                      <span>{dia}</span>
-                      <span className="shrink-0 text-[#69635D]">
-                        {horario}
-                      </span>
-                    </div>
-                  ))}
+                  <h2
+                    id="titulo-depoimentos"
+                    className="text-5xl font-light leading-[1.05] md:text-6xl"
+                  >
+                    O que dizem
+                    <br />
+                    <span className="italic">nossas clientes.</span>
+                  </h2>
                 </div>
 
-                <p className="mt-6 text-sm text-[#69635D]">
-                  Atendimento com horário agendado.
-                </p>
+                {notaGoogle && (
+                  <div className="flex items-end gap-4">
+                    <p className="text-6xl font-light leading-none">
+                      {notaGoogle.media}
+                    </p>
+                    <div className="pb-1">
+                      <Estrelas quantidade={5} />
+                      <p className="mt-2 text-[10px] tracking-[0.2em] text-[#AAA39C]">
+                        {notaGoogle.total} AVALIAÇÕES NO GOOGLE
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </FadeIn>
 
+            <div
+              className={`grid gap-5 md:grid-cols-2 ${
+                depoimentos.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+              }`}
+            >
+              {depoimentos.map((depoimento, index) => (
+                <FadeIn key={`${depoimento.nome}-${index}`} delay={index * 100}>
+                  <figure className="flex h-full flex-col border border-white/15 p-8 transition-colors duration-500 hover:border-[#B49A7A]/60">
+                    <Estrelas quantidade={depoimento.estrelas} />
+
+                    <blockquote className="mt-6 flex-1 whitespace-pre-line text-base leading-8 text-[#D9D2CA]">
+                      <span
+                        aria-hidden="true"
+                        className="mb-2 block text-5xl italic leading-none text-[#B49A7A]"
+                      >
+                        “
+                      </span>
+                      {depoimento.texto}
+                    </blockquote>
+
+                    <figcaption className="mt-8 flex items-center justify-between border-t border-white/15 pt-5 text-xs tracking-[0.12em]">
+                      <span>{depoimento.nome.toUpperCase()}</span>
+                      {depoimento.quando && (
+                        <span className="text-[#AAA39C]">
+                          {depoimento.quando}
+                        </span>
+                      )}
+                    </figcaption>
+                  </figure>
+                </FadeIn>
+              ))}
+            </div>
+
+            <FadeIn>
+              <div className="mt-16 flex justify-center">
                 <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-block border-b border-[#8A6748] pb-2 text-[10px] tracking-[0.22em] transition-opacity hover:opacity-50"
+                  className="border-b border-[#F5F1EB] pb-3 text-[10px] tracking-[0.18em] transition-opacity hover:opacity-50 md:text-xs"
                 >
-                  VER NO GOOGLE MAPS ↗
+                  VER TODAS AS AVALIAÇÕES NO GOOGLE ↗
                 </a>
               </div>
             </FadeIn>
-
-            <FadeIn delay={150}>
-              <div className="h-[350px] w-full overflow-hidden bg-[#E9E1D8] md:h-[430px]">
-                <iframe
-                  title="Localização do Cleide Beauty Salão em Guarulhos"
-                  src="https://www.google.com/maps?q=R.%20Cai%C3%A7ara%2C%20257%2C%20Jardim%20S%C3%A3o%20Jo%C3%A3o%2C%20Guarulhos%2C%20SP&output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              </div>
-            </FadeIn>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
 
       {/* AGENDAMENTO */}
       <section
         id="contato"
         aria-labelledby="titulo-agendamento"
-        className="bg-[#B59B80] px-5 py-20 text-[#1C1C1C] sm:px-8 md:px-16 lg:px-24 lg:py-28"
+        className="bg-[#B59B80] px-5 py-16 text-[#1C1C1C] sm:px-8 md:px-16 lg:px-24 lg:py-20"
       >
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-3xl">
           <FadeIn>
-            <div className="mb-10 text-center md:mb-14">
+            <div className="mb-8 text-center md:mb-10">
               <p className="mb-5 text-[10px] tracking-[0.3em] md:text-xs">
                 CLEIDE BEAUTY SALÃO • GUARULHOS
               </p>
 
               <h2
                 id="titulo-agendamento"
-                className="text-4xl font-light leading-tight sm:text-5xl md:text-6xl"
+                className="text-4xl font-light leading-tight sm:text-5xl"
               >
                 Seu próximo{" "}
                 <span className="italic">
@@ -701,7 +793,7 @@ export default function Home() {
                 </span>
               </h2>
 
-              <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#3E3127] md:text-base">
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#3E3127] md:text-base">
                 Escolha seu serviço, informe a data desejada
                 e solicite seu agendamento pelo WhatsApp.
               </p>
@@ -715,10 +807,13 @@ export default function Home() {
       </section>
 
       {/* RODAPÉ */}
-      <footer className="bg-[#151515] px-8 pb-10 pt-20 text-[#F5F1EB] md:px-16 lg:px-24">
+      <footer
+        id="localizacao"
+        className="bg-[#151515] px-8 pb-10 pt-20 text-[#F5F1EB] md:px-16 lg:px-24"
+      >
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-16 border-b border-white/15 pb-20 md:grid-cols-2 lg:grid-cols-4">
-            <div className="lg:col-span-2">
+          <div className="grid gap-14 border-b border-white/15 pb-20 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+            <div>
               <p className="text-3xl font-light tracking-[0.25em]">
                 CLEIDE
               </p>
@@ -794,12 +889,48 @@ export default function Home() {
                     <MapPinIcon size={19} />
                   </span>
 
-                  <span>
+                  <address className="not-italic">
                     R. Caiçara, 257 - Jardim São João,
                     Guarulhos - SP, 07151-040
-                  </span>
+                  </address>
                 </a>
               </div>
+            </div>
+
+            {/* HORÁRIO (antes ficava na seção de localização) */}
+            <div>
+              <p className="mb-7 text-[10px] tracking-[0.25em] text-[#B59B80]">
+                HORÁRIO
+              </p>
+
+              <div className="text-sm text-white/70">
+                {[
+                  ["Terça a sexta", "09h às 19h"],
+                  ["Sábado", "08h às 17h"],
+                  ["Domingo e segunda", "Fechado"],
+                ].map(([dia, horario]) => (
+                  <div
+                    key={dia}
+                    className="flex items-center justify-between gap-4 border-b border-white/10 py-3 first:pt-0"
+                  >
+                    <span>{dia}</span>
+                    <span className="shrink-0 text-white/45">{horario}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-4 text-xs text-white/45">
+                Atendimento com horário agendado.
+              </p>
+
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-block border-b border-[#B59B80] pb-2 text-[10px] tracking-[0.22em] text-[#B59B80] transition-opacity hover:opacity-60"
+              >
+                VER NO GOOGLE MAPS ↗
+              </a>
             </div>
           </div>
 
@@ -827,6 +958,19 @@ export default function Home() {
               VOLTAR AO TOPO ↑
             </a>
           </div>
+
+          {/* CRÉDITO DO DESENVOLVEDOR */}
+          <p className="mt-8 text-center text-[10px] tracking-[0.12em] text-white/30 md:text-left">
+            SITE DESENVOLVIDO POR{" "}
+            <a
+              href="https://www.forxdigital.com.br"
+              target="_blank"
+              rel="noopener"
+              className="text-white/50 transition hover:text-[#B59B80]"
+            >
+              FORX DIGITAL ↗
+            </a>
+          </p>
         </div>
       </footer>
 
@@ -843,3 +987,4 @@ export default function Home() {
     </main>
   );
 }
+

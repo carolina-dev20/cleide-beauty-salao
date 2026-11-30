@@ -36,14 +36,14 @@ const initialForm: FormData = {
 };
 
 const inputClassName =
-  "block w-full min-w-0 max-w-full appearance-none rounded-2xl " +
-  "border border-[#E5DAD0] bg-white px-4 py-4 " +
+  "block w-full min-w-0 max-w-full appearance-none rounded-xl " +
+  "border border-[#E5DAD0] bg-white px-4 py-3 " +
   "text-base text-[#332820] outline-none box-border " +
   "transition-colors duration-200 " +
   "focus:border-[#8A6748] focus:ring-2 focus:ring-[#8A6748]/15";
 
 const labelClassName =
-  "mb-3 block text-sm font-medium text-[#493B30]";
+  "mb-2 block text-sm font-medium text-[#493B30]";
 
 function getLocalDate() {
   const hoje = new Date();
@@ -128,28 +128,15 @@ export default function AgendamentoForm() {
   }
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-3xl">
-      <div className="w-full min-w-0 max-w-full overflow-hidden rounded-[28px] bg-[#FFFCF9] px-4 py-8 shadow-[0_18px_50px_rgba(57,39,25,0.10)] sm:px-8 sm:py-10 md:px-12 md:py-12">
-        <div className="mb-9 text-center">
-          <p className="mb-3 text-[10px] font-medium tracking-[0.25em] text-[#8A6748] sm:text-xs">
-            AGENDAMENTO PERSONALIZADO
-          </p>
-
-          <h3 className="text-3xl font-light leading-tight text-[#2B231E] sm:text-4xl">
-            Reserve seu momento
-          </h3>
-
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-[#827469] sm:text-base">
-            Preencha seus dados e solicite o melhor horário
-            para você.
-          </p>
-        </div>
-
+    <div className="mx-auto w-full min-w-0 max-w-2xl">
+      <div className="w-full min-w-0 max-w-full overflow-hidden rounded-3xl bg-[#FFFCF9] px-4 py-6 shadow-[0_18px_50px_rgba(57,39,25,0.10)] sm:px-7 sm:py-8 md:px-9">
         <form
           onSubmit={enviarAgendamento}
-          className="w-full min-w-0 max-w-full space-y-6"
+          className="w-full min-w-0 max-w-full space-y-4"
+          aria-label="Solicitar agendamento"
         >
-          {/* NOME */}
+          {/* NOME E SERVIÇO */}
+          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
           <div className="min-w-0">
             <label
               htmlFor="agendamento-nome"
@@ -213,9 +200,10 @@ export default function AgendamentoForm() {
               ))}
             </select>
           </div>
+          </div>
 
           {/* DATA E HORÁRIO */}
-          <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             <div className="w-full min-w-0 max-w-full">
               <label
                 htmlFor="agendamento-data"
@@ -292,7 +280,7 @@ export default function AgendamentoForm() {
             <textarea
               id="agendamento-observacoes"
               name="observacoes"
-              rows={4}
+              rows={2}
               maxLength={500}
               placeholder="Conte algum detalhe sobre o atendimento..."
               value={form.observacoes}
@@ -319,7 +307,7 @@ export default function AgendamentoForm() {
           {/* BOTÃO */}
           <button
             type="submit"
-            className="flex w-full min-w-0 items-center justify-center gap-3 rounded-2xl bg-[#80664F] px-4 py-5 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-[#6B503C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80664F] sm:text-base"
+            className="flex w-full min-w-0 items-center justify-center gap-3 rounded-xl bg-[#80664F] px-4 py-4 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-[#6B503C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80664F] sm:text-base"
           >
             <svg
               width="22"
