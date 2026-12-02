@@ -6,6 +6,10 @@ import { useState } from "react";
 import FadeIn from "./components/FadeIn";
 import AgendamentoForm from "./components/AgendamentoForm";
 import PrivacySettingsButton from "./components/PrivacySettingsButton";
+import Depoimentos, {
+  type Depoimento,
+  type NotaGoogle,
+} from "./components/Depoimentos";
 
 // ==========================================
 // LINKS DO SALÃO
@@ -30,12 +34,7 @@ const mapsUrl =
 // Exemplo de formato:
 // { nome: "Maria", estrelas: 5, texto: "Texto da avaliação...", quando: "há 2 meses" },
 
-const depoimentos: {
-  nome: string;
-  estrelas: number;
-  texto: string;
-  quando?: string;
-}[] = [
+const depoimentos: Depoimento[] = [
   {
     nome: "Camila",
     estrelas: 5,
@@ -65,8 +64,14 @@ const depoimentos: {
 ];
 
 // Opcional: nota média e total de avaliações exibidos no Google.
+// "distribuicao" é a quantidade de avaliações com 5, 4, 3, 2 e 1 estrelas.
 // Deixe null para não mostrar.
-const notaGoogle: { media: string; total: number } | null = null;
+// Exemplo: { media: "5,0", total: 12, distribuicao: [12, 0, 0, 0, 0] }
+const notaGoogle: NotaGoogle | null = null;
+
+// Opcional: link "Deixar uma avaliação" do Perfil da Empresa no Google
+// (Perfil > Pedir avaliações > copiar link). Deixe null para esconder.
+const avaliarGoogleUrl: string | null = null;
 
 // ==========================================
 // SERVIÇOS
@@ -192,31 +197,6 @@ function MapPinIcon({ size = 20 }: { size?: number }) {
       <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
       <circle cx="12" cy="10" r="2.5" />
     </svg>
-  );
-}
-
-function Estrelas({ quantidade }: { quantidade: number }) {
-  return (
-    <div
-      className="flex gap-1 text-[#B49A7A]"
-      role="img"
-      aria-label={`${quantidade} de 5 estrelas`}
-    >
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg
-          key={i}
-          width={14}
-          height={14}
-          viewBox="0 0 24 24"
-          fill={i < quantidade ? "currentColor" : "none"}
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <path d="m12 3 2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 17.03l-5.5 2.89 1.05-6.12L3.1 9.47l6.15-.9L12 3Z" />
-        </svg>
-      ))}
-    </div>
   );
 }
 
@@ -681,86 +661,33 @@ export default function Home() {
         <section
           id="depoimentos"
           aria-labelledby="titulo-depoimentos"
-          className="bg-[#1C1C1C] px-6 py-24 text-[#F5F1EB] md:px-16 lg:px-24 lg:py-32"
+          className="bg-[#F3F1EE] px-6 py-24 text-[#1C1C1C] md:px-16 lg:px-24 lg:py-32"
         >
           <div className="mx-auto max-w-7xl">
             <FadeIn>
-              <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                <div>
-                  <p className="mb-6 text-xs tracking-[0.3em] text-[#B49A7A]">
-                    DEPOIMENTOS
-                  </p>
+              <div className="mb-14">
+                <p className="mb-6 text-xs tracking-[0.3em] text-[#80664F]">
+                  DEPOIMENTOS
+                </p>
 
-                  <h2
-                    id="titulo-depoimentos"
-                    className="text-5xl font-light leading-[1.05] md:text-6xl"
-                  >
-                    O que dizem
-                    <br />
-                    <span className="italic">nossas clientes.</span>
-                  </h2>
-                </div>
-
-                {notaGoogle && (
-                  <div className="flex items-end gap-4">
-                    <p className="text-6xl font-light leading-none">
-                      {notaGoogle.media}
-                    </p>
-                    <div className="pb-1">
-                      <Estrelas quantidade={5} />
-                      <p className="mt-2 text-[10px] tracking-[0.2em] text-[#AAA39C]">
-                        {notaGoogle.total} AVALIAÇÕES NO GOOGLE
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <h2
+                  id="titulo-depoimentos"
+                  className="text-5xl font-light leading-[1.05] md:text-6xl"
+                >
+                  O que dizem
+                  <br />
+                  <span className="italic">nossas clientes.</span>
+                </h2>
               </div>
             </FadeIn>
 
-            <div
-              className={`grid gap-5 md:grid-cols-2 ${
-                depoimentos.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
-              }`}
-            >
-              {depoimentos.map((depoimento, index) => (
-                <FadeIn key={`${depoimento.nome}-${index}`} delay={index * 100}>
-                  <figure className="flex h-full flex-col border border-white/15 p-8 transition-colors duration-500 hover:border-[#B49A7A]/60">
-                    <Estrelas quantidade={depoimento.estrelas} />
-
-                    <blockquote className="mt-6 flex-1 whitespace-pre-line text-base leading-8 text-[#D9D2CA]">
-                      <span
-                        aria-hidden="true"
-                        className="mb-2 block text-5xl italic leading-none text-[#B49A7A]"
-                      >
-                        “
-                      </span>
-                      {depoimento.texto}
-                    </blockquote>
-
-                    <figcaption className="mt-8 flex items-center justify-between border-t border-white/15 pt-5 text-xs tracking-[0.12em]">
-                      <span>{depoimento.nome.toUpperCase()}</span>
-                      {depoimento.quando && (
-                        <span className="text-[#AAA39C]">
-                          {depoimento.quando}
-                        </span>
-                      )}
-                    </figcaption>
-                  </figure>
-                </FadeIn>
-              ))}
-            </div>
-
             <FadeIn>
-              <div className="mt-16 flex justify-center">
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b border-[#F5F1EB] pb-3 text-[10px] tracking-[0.18em] transition-opacity hover:opacity-50 md:text-xs"
-                >
-                  VER TODAS AS AVALIAÇÕES NO GOOGLE ↗
-                </a>
-              </div>
+              <Depoimentos
+                depoimentos={depoimentos}
+                notaGoogle={notaGoogle}
+                verTodasUrl={mapsUrl}
+                avaliarUrl={avaliarGoogleUrl}
+              />
             </FadeIn>
           </div>
         </section>
