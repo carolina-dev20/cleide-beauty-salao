@@ -1,19 +1,38 @@
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, DM_Mono, Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 
 import CookieConsent from "./components/CookieConsent";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import { LuxuryMotionProvider } from "./components/MotionPrimitives";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Display largo (eixo de largura em 125%)
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+// Serifa itálica para frases e rótulos
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
+// Texto corrido
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Recibos e visores das calculadoras
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const siteUrl = "https://cleidebeautysalao.com.br";
@@ -163,7 +182,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-full antialiased`}
+        className={`${archivo.variable} ${instrumentSerif.variable} ${inter.variable} ${dmMono.variable} min-h-full antialiased`}
       >
         <script
           type="application/ld+json"
@@ -177,7 +196,7 @@ export default function RootLayout({
 
         <GoogleAnalytics />
 
-        {children}
+        <LuxuryMotionProvider>{children}</LuxuryMotionProvider>
 
         <CookieConsent />
       </body>
