@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { Quote } from "lucide-react";
+import { EDITORIAL_EASE, VIEWPORT_ONCE } from "./MotionPrimitives";
 
 export type Depoimento = {
   nome: string;
@@ -76,30 +79,51 @@ function SetaDiagonal({ size = 16 }: { size?: number }) {
 function CartaoDepoimento({ depoimento, index }: { depoimento: Depoimento; index: number }) {
   const [aberto, setAberto] = useState(false);
   const longo = depoimento.texto.length > LIMITE_TEXTO;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <figure className="flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_10px_30px_rgba(28,28,28,0.06)]">
+    <motion.figure
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT_ONCE}
+      transition={{
+        duration: 0.65,
+        delay: Math.min(index * 0.08, 0.3),
+        ease: EDITORIAL_EASE,
+      }}
+      className="group relative flex h-full flex-col rounded-3xl border border-[#ECE4DA] bg-white p-7 shadow-[0_12px_34px_rgba(28,28,28,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D3C2B0] hover:shadow-[0_20px_44px_rgba(40,28,18,0.09)]"
+    >
       <figcaption className="flex items-start gap-3">
         <span
           aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-white"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-white shadow-sm"
           style={{ backgroundColor: coresAvatar[index % coresAvatar.length] }}
         >
           {depoimento.nome.charAt(0).toUpperCase()}
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold text-[#1C1C1C]">{depoimento.nome}</span>
+          <span className="block truncate font-semibold text-[#1C1C1C]">
+            {depoimento.nome}
+          </span>
           {depoimento.quando && (
-            <span className="block text-sm text-[#8A8178]">{depoimento.quando}</span>
+            <span className="block text-sm text-[#8A8178]">
+              {depoimento.quando}
+            </span>
           )}
         </span>
 
         <GoogleIcon />
       </figcaption>
 
-      <div className="mt-5">
+      <div className="mt-5 flex items-center justify-between">
         <Estrelas quantidade={depoimento.estrelas} />
+        <Quote
+          size={18}
+          strokeWidth={1.4}
+          aria-hidden="true"
+          className="text-[#D8CCC0] transition-colors duration-300 group-hover:text-[#B59B80]"
+        />
       </div>
 
       <blockquote
@@ -115,16 +139,21 @@ function CartaoDepoimento({ depoimento, index }: { depoimento: Depoimento; index
           type="button"
           onClick={() => setAberto((v) => !v)}
           aria-expanded={aberto}
-          className="mt-auto self-start pt-4 text-sm font-medium text-[#80664F] hover:underline"
+          className="mt-auto self-start pt-4 text-sm font-medium text-[#80664F] transition-colors hover:text-[#5F4733] hover:underline"
         >
           {aberto ? "Ver menos" : "Ver mais"}
         </button>
       )}
-    </figure>
+    </motion.figure>
   );
 }
 
-export default function Depoimentos({ depoimentos, notaGoogle, verTodasUrl, avaliarUrl }: Props) {
+export default function Depoimentos({
+  depoimentos,
+  notaGoogle,
+  verTodasUrl,
+  avaliarUrl,
+}: Props) {
   const trilhoRef = useRef<HTMLDivElement>(null);
   const [podeVoltar, setPodeVoltar] = useState(false);
   const [podeAvancar, setPodeAvancar] = useState(false);
@@ -150,33 +179,46 @@ export default function Depoimentos({ depoimentos, notaGoogle, verTodasUrl, aval
     el.scrollBy({ left: passo * direcao, behavior: "smooth" });
   }
 
-  const totalDistribuicao = notaGoogle?.distribuicao?.reduce((a, b) => a + b, 0) ?? 0;
+  const totalDistribuicao =
+    notaGoogle?.distribuicao?.reduce((a, b) => a + b, 0) ?? 0;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
       {/* RESUMO */}
-      <div className="flex flex-col rounded-3xl bg-white p-8 shadow-[0_10px_30px_rgba(28,28,28,0.06)]">
+      <div className="flex flex-col rounded-3xl border border-[#ECE4DA] bg-white p-8 shadow-[0_12px_34px_rgba(28,28,28,0.05)]">
         <div className="flex items-center gap-3 border-b border-[#ECE6DF] pb-6">
           <GoogleIcon size={24} />
-          <span className="text-[#3A3532]">Avaliações do Google</span>
+          <span className="font-medium text-[#3A3532]">
+            Avaliações do Google
+          </span>
         </div>
 
-        {notaGoogle && (
+        {notaGoogle ? (
           <div className="mt-7 flex items-center gap-6">
             <div>
               <p className="text-7xl font-semibold leading-none tracking-tight text-[#1C1C1C]">
                 {notaGoogle.media}
               </p>
               <div className="mt-3">
-                <Estrelas quantidade={Math.round(parseFloat(notaGoogle.media.replace(",", ".")))} tamanho={18} />
+                <Estrelas
+                  quantidade={Math.round(
+                    parseFloat(notaGoogle.media.replace(",", "."))
+                  )}
+                  tamanho={18}
+                />
               </div>
-              <p className="mt-3 text-sm text-[#6F6760]">{notaGoogle.total} avaliações</p>
+              <p className="mt-3 text-sm text-[#6F6760]">
+                {notaGoogle.total} avaliações
+              </p>
             </div>
 
             {notaGoogle.distribuicao && totalDistribuicao > 0 && (
               <div className="flex-1 space-y-2" aria-hidden="true">
                 {notaGoogle.distribuicao.map((qtd, i) => (
-                  <div key={i} className="flex items-center gap-3 text-xs text-[#6F6760]">
+                  <div
+                    key={i}
+                    className="flex items-center gap-3 text-xs text-[#6F6760]"
+                  >
                     <span className="w-2">{5 - i}</span>
                     <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ECE6DF]">
                       <span
@@ -189,6 +231,17 @@ export default function Depoimentos({ depoimentos, notaGoogle, verTodasUrl, aval
               </div>
             )}
           </div>
+        ) : (
+          <div className="mt-7 space-y-3">
+            <Estrelas quantidade={5} tamanho={18} />
+            <p className="font-editorial text-2xl italic text-[#1C1C1C]">
+              Experiência avaliada por clientes reais no Google.
+            </p>
+            <p className="text-sm leading-6 text-[#6F6760]">
+              Confira os relatos de quem já viveu um atendimento no Cleide
+              Beauty Salão.
+            </p>
+          </div>
         )}
 
         <div className="mt-8 flex flex-col items-start gap-5 lg:mt-auto lg:pt-8">
@@ -196,10 +249,10 @@ export default function Depoimentos({ depoimentos, notaGoogle, verTodasUrl, aval
             href={verTodasUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 rounded-full bg-[#1C1C1C] py-2 pl-6 pr-2 font-medium text-white transition-colors hover:bg-[#80664F]"
+            className="group flex items-center gap-4 rounded-full bg-[#1C1C1C] py-2 pl-6 pr-2 text-sm font-medium text-white transition-all duration-300 hover:bg-[#80664F]"
           >
-            Ver todas as avaliações
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1C1C1C]">
+            <span>Ver todas as avaliações</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1C1C1C] transition-transform duration-300 group-hover:rotate-12">
               <SetaDiagonal />
             </span>
           </a>
@@ -246,7 +299,7 @@ export default function Depoimentos({ depoimentos, notaGoogle, verTodasUrl, aval
               onClick={() => rolar(-1)}
               disabled={!podeVoltar}
               aria-label="Avaliações anteriores"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E3DED8] bg-white text-[#1C1C1C] transition hover:border-[#1C1C1C] disabled:cursor-default disabled:bg-transparent disabled:text-[#C9C2BA] disabled:hover:border-[#E3DED8]"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E3DED8] bg-white text-[#1C1C1C] transition-all duration-200 hover:-translate-x-0.5 hover:border-[#1C1C1C] disabled:translate-x-0 disabled:cursor-default disabled:bg-transparent disabled:text-[#C9C2BA] disabled:hover:border-[#E3DED8]"
             >
               <Seta direcao="esquerda" />
             </button>
@@ -255,7 +308,7 @@ export default function Depoimentos({ depoimentos, notaGoogle, verTodasUrl, aval
               onClick={() => rolar(1)}
               disabled={!podeAvancar}
               aria-label="Próximas avaliações"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E3DED8] bg-white text-[#1C1C1C] transition hover:border-[#1C1C1C] disabled:cursor-default disabled:bg-transparent disabled:text-[#C9C2BA] disabled:hover:border-[#E3DED8]"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E3DED8] bg-white text-[#1C1C1C] transition-all duration-200 hover:translate-x-0.5 hover:border-[#1C1C1C] disabled:translate-x-0 disabled:cursor-default disabled:bg-transparent disabled:text-[#C9C2BA] disabled:hover:border-[#E3DED8]"
             >
               <Seta direcao="direita" />
             </button>
