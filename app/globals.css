@@ -231,9 +231,9 @@ body {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: 50% 46%; /* espelhos + bancada; evita fios e porta no alto à esquerda */
+  background-position: 50% 50%;
   transform-origin: 50% 55%;
-  filter: brightness(0.82) saturate(0.95) sepia(0.2);
+  filter: brightness(0.9) saturate(0.98) sepia(0.06);
 }
 @keyframes cb-breathe {
   from { transform: scale(1); }
@@ -244,7 +244,8 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(40, 26, 12, 0.18) 0%, rgba(40, 26, 12, 0.05) 40%, rgba(15, 20, 30, 0.35) 100%);
+  /* topo mais escuro para o menu ficar legível; base escura para a frase e os botões */
+  background: linear-gradient(180deg, rgba(12, 14, 20, 0.55) 0%, rgba(12, 14, 20, 0.15) 16%, rgba(40, 26, 12, 0.04) 40%, rgba(15, 20, 30, 0.35) 100%);
 }
 .walk-shade {
   position: absolute;
@@ -674,7 +675,7 @@ body {
   .menu { padding: 0 calc(22 * var(--u)); }
   .menu a { font-size: calc(52 * var(--u)); }
 
-  .walk-chair-img { background-position: 38% 60%; }
+  .walk-chair-img { background-position: 30% 50%; } /* cadeiras + espelho no celular */
   .walk-payoff { bottom: calc(40 * var(--u)); gap: calc(20 * var(--u)); }
   .payoff-line { font-size: calc(40 * var(--u)); }
   .payoff-brand { font-size: calc(13 * var(--u)); }

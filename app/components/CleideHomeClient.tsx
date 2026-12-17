@@ -21,8 +21,8 @@ type Props = {
   numeros: Numero[];
 };
 
-// Fotos do hero. A da cadeira é vertical; o enquadramento por tela fica no CSS (.walk-chair-img).
-const CHAIR_IMAGE = "/assets/chair.jpg";
+// Foto da hero (horizontal); o enquadramento por tela fica no CSS (.walk-chair-img).
+const CHAIR_IMAGE = "/assets/hero-salao.jpg";
 const STORY_IMAGE = "/assets/historia-cleide.jpg";
 
 const RECIBOS = [
@@ -367,7 +367,7 @@ export default function CleideHomeClient({ whatsappNumber, instagramUrl, mapsUrl
             <div
               className="walk-chair-img"
               role="img"
-              aria-label="Cadeira de atendimento iluminada no interior do Cleide Beauty Salão"
+              aria-label="Interior do Cleide Beauty Salão com cadeiras, espelhos iluminados e bancada"
               style={{ backgroundImage: `url(${CHAIR_IMAGE})` }}
             />
           </div>
